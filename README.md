@@ -3,16 +3,14 @@
 
 <div align="center">
 
-[![University](https://img.shields.io/badge/ĐH_Công_Nghệ_Kỹ_Thuật_TP.HCM-HCMUTE-0052CC.svg?style=for-the-badge&logo=school)](https://hcmute.edu.vn/)
-[![Course](https://img.shields.io/badge/Môn_Học-Tương_Tác_Trực_Quan_Dữ_Liệu-brightgreen.svg?style=for-the-badge)](reports/figures/paper/NHOM14_HO_TRONG_SON_HUYNH_TRUNG_NGHIA_HOANG_NGOC_HUY_IDV_REPORT.pdf)
-[![Team](https://img.shields.io/badge/Nhóm-14-teal.svg?style=for-the-badge)](#thành-viên-nhóm-14)
-
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
-[![Model](https://img.shields.io/badge/Mô_Hình-XGBoost_(AUC_0.7232)-success?style=for-the-badge&logo=scikitlearn&logoColor=white)](#4-xây-dựng--đánh-giá-mô-hình-dự-báo-vỡ-nợ)
-[![PowerBI](https://img.shields.io/badge/Power_BI-Live_Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiYzlmMmM3YzAtMzE4OC00ZThjLThkMjktNzVmYTNmOTMyYzk2IiwidCI6IjM3NDE3YTJmLWYzMWEtNDZjMC05NzQyLTU0Yjg1OWY1ZmI0YyIsImMiOjEwfQ%3D%3D)
-[![Plotly Dash](https://img.shields.io/badge/Plotly_Dash-Render_Live_App-008DE4?style=for-the-badge&logo=plotly&logoColor=white)](https://credit-risk-analytics-and-prediction.onrender.com/)
-
-<br/>
+<p align="center">
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&labelColor=555555&logo=python&logoColor=white" alt="Python 3.10+" height="20" /></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Pandas-2.0%2B-150458?style=flat&labelColor=555555&logo=pandas&logoColor=white" alt="Pandas 2.0+" height="20" /></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/NumPy-1.24%2B-013243?style=flat&labelColor=555555&logo=numpy&logoColor=white" alt="NumPy 1.24+" height="20" /></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/scikit--learn-1.3%2B-F7931E?style=flat&labelColor=555555&logo=scikitlearn&logoColor=white" alt="scikit-learn 1.3+" height="20" /></a>
+  <a href="apps/individual_prediction_dash/app.py"><img src="https://img.shields.io/badge/Plotly%20Dash-2.18%2B-3F4F75?style=flat&labelColor=555555&logo=plotly&logoColor=white" alt="Plotly Dash 2.18+" height="20" /></a>
+  <a href="pytest.ini"><img src="https://img.shields.io/badge/pytest-7.4%2B-0A9EDC?style=flat&labelColor=555555&logo=pytest&logoColor=white" alt="pytest 7.4+" height="20" /></a>
+</p>
 
 [**Báo Cáo Đồ Án Cuối Kỳ**](reports/figures/paper/NHOM14_HO_TRONG_SON_HUYNH_TRUNG_NGHIA_HOANG_NGOC_HUY_IDV_REPORT.pdf) &nbsp;&nbsp;•&nbsp;&nbsp; [**Trực Tiếp Power BI Master Dashboard**](https://app.powerbi.com/view?r=eyJrIjoiYzlmMmM3YzAtMzE4OC00ZThjLThkMjktNzVmYTNmOTMyYzk2IiwidCI6IjM3NDE3YTJmLWYzMWEtNDZjMC05NzQyLTU0Yjg1OWY1ZmI0YyIsImMiOjEwfQ%3D%3D) &nbsp;&nbsp;•&nbsp;&nbsp; [**Trực Tiếp Web App Dự Đoán**](https://credit-risk-analytics-and-prediction.onrender.com/)
 
@@ -127,9 +125,9 @@ graph TD
     L2A & L2B & L2C & L2E -->|Join 1-1 theo loan_id| L3A
     L3A --> L3B --> L3C
 
-    style Layer1 fill:#FAFAFA,stroke:#9E9E9E,stroke-width:1px
-    style Layer2 fill:#E8EAF6,stroke:#3F51B5,stroke-width:1px
-    style Layer3 fill:#E0F2F1,stroke:#009688,stroke-width:2px
+    style Layer1 fill:transparent,stroke:#78909C,stroke-width:1.5px,stroke-dasharray: 5 3
+    style Layer2 fill:transparent,stroke:#5C6BC0,stroke-width:1.5px
+    style Layer3 fill:transparent,stroke:#26A69A,stroke-width:2px
 ```
 
 - **Chính sách Leakage Gate:** Loại bỏ triệt để các biến định danh (`loan_id`), biến kết quả (`target`, `loan_status`), biến phát sinh sau cấp vay (`total_pymnt`, `recoveries`, `collection_recovery_fee`), biến chính sách nội bộ (`grade`, `sub_grade`, `int_rate`) và biến địa lý chi tiết.
@@ -375,10 +373,10 @@ flowchart TD
     MODEL -->|So sánh| M2["Logistic 6-input Demo<br>(Val AUC = 0.6774)"]
     M1 & M2 --> OUT["XUẤT KẾT QUẢ ĐA CHIỀU<br>1. Mức độ rủi ro & Hạng rủi ro (A–D)<br>2. Điểm rủi ro cá nhân (Percentile 0–100)<br>3. Điểm tín dụng mô hình (0–1000)<br>4. Đóng góp cục bộ 6 biến (Local SHAP / Log-odds)<br>5. Kịch bản tổn thất Expected Loss (LGD 30/45/60%)"]
 
-    style INPUT fill:#E3F2FD,stroke:#1E88E5,stroke-width:2px
-    style VAL fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px
-    style MODEL fill:#EDE7F6,stroke:#5E35B1,stroke-width:2px
-    style OUT fill:#E8F5E9,stroke:#43A047,stroke-width:2px
+    style INPUT fill:#E3F2FD,stroke:#1E88E5,stroke-width:2px,color:#0D47A1
+    style VAL fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px,color:#E65100
+    style MODEL fill:#EDE7F6,stroke:#5E35B1,stroke-width:2px,color:#311B92
+    style OUT fill:#E8F5E9,stroke:#43A047,stroke-width:2px,color:#1B5E20
 ```
 
 - **Mục tiêu ứng dụng:** Cho phép chuyên viên tín dụng nhập nhanh 6 thông số trực quan của khách hàng, so sánh tức thì giữa hai mô hình (XGBoost vs Logistic), quan sát giải thích cục bộ Local SHAP cho từng quyết định và dự phóng mức tổn thất Expected Loss theo 3 kịch bản LGD (30%, 45%, 60%).
